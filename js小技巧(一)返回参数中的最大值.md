@@ -17,3 +17,5 @@ function max() {
 var large = max(10,20,1111,1212);
 console.log(large); // result is 1212;
 ```
+
+当然了，这只是其中一种。
