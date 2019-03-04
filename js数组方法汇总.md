@@ -1,6 +1,10 @@
-### 1.数组排序
+# js数组方法汇总
 
-#### 1.1升序
+> 本篇主要是介绍一些日常用的数组的操作方法，每周都会不定期更新。
+
+## 1.数组排序
+
+### 1.1升序
 
 ```js
 //数组元素为数字的排序（升序）
@@ -9,7 +13,7 @@ function sortArrayUp(a,b) {
 }
 ```
 
-#### 1.2降序
+### 1.2降序
 
 ```js
 //数组元素为数字排序（降序）
@@ -18,7 +22,7 @@ function sortArrayDown(a,b) {
 }
 ```
 
-#### 1.3 数组成员为对象的排序
+### 1.3 数组成员为对象的排序
 
 ```js
 //数组元素为对象排序
@@ -34,7 +38,7 @@ function sortObject(protoname,type) {
 }
 ```
 
-#### 1.4 排序小例子
+### 1.4 排序小例子
 
 ```js
 var arr = [12,13,234,121,1212,334,212,520,125];
@@ -50,9 +54,9 @@ console.log(resc); // result is {num: 112,name: 'banana'},{num: 42,name: 'apple'
 console.log(resd); // result is {num: 12,name: 'orange'}, {num: 31,name: 'orange'}, {num: 42,name: 'apple'}, {num: 112,name: 'banana'}
 ```
 
-### 2.求多维数组的和
+## 2.求多维数组的和
 
-#### 2.1 常用方法
+### 2.1 常用方法
 
 ```js
 // 求多维数组的和
@@ -75,7 +79,7 @@ function getArrSum(arr) {
 }
 ```
 
-#### 2.2 用es6的语法
+### 2.2 用es6的语法
 
 ```js
 function arrSum(...values) {
@@ -85,11 +89,51 @@ function arrSum(...values) {
 }
 ```
 
-#### 2.3 实例
+### 2.3 实例
 
 ```js
 var arr = [1,[123],[45,[6,7,8]]];
 getArrSum(arr);
 console.log(total); //result is 190
 console.log(arrSum(arr));
+```
+
+## 3.数组去重
+
+### 3.1 支持数值和对象的去重
+
+```js
+// 数组去重
+function arrayRemoveRepeat(arr,type,name) {
+    var arr = arr; //数组
+    var type = type; //类型，数组元素为对象，传'object',否则传'number'
+    var name = name || ''; // 数组元素为对象，是对象的属性判断值；
+    if ((arr instanceof Array) || (typeof arr == 'Object' && 'length' in arr)) {
+        var newArr = [];
+        var len = arr.length;
+        for (let i = 0; i < len; i++) {
+            if (!arr[i]) { continue; }
+            if (type == 'object') {
+                if (typeof arr[i] == 'object') {
+                    if (newArr.indexOf(arr[i][name]) == -1) {
+                        newArr.push(arr[i][name]);
+                    }
+                } else {
+                    throw new Error("arrayRemoveRepeat():all element must be an object!");
+                }
+            } else if (type == 'number') {
+                if (typeof arr[i] == 'number') {
+                    if (newArr.indexOf(arr[i]) == -1) {
+                        newArr.push(arr[i]);
+                    } 
+                } else {
+                    throw new Error("arrayRemoveRepeat():all element must be an number!");
+                }
+            }
+        }
+        return newArr;
+    } else {
+        throw new Error("arrayRemoveRepeat():argument must be an array!");
+    }
+}
 ```
