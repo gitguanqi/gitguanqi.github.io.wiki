@@ -1,34 +1,26 @@
-### 1.返回参数中的最大值
+### 1.数组排序
 
-```js
-function max() {
-  var m = Number.NEGATIVE_INFINITY;
-  for (let i = 0; i < arguments.length; i++) {
-    const element = arguments[i];
-    if (element > m) {
-      m = arguments[i];
-    }
-  }
-  return m;
-}
-
-var large = max(10,20,1111,1212);
-console.log(large); // result is 1212;
-```
-
-### 2.数组排序
+#### 1.1升序
 
 ```js
 //数组元素为数字的排序（升序）
 function sortArrayUp(a,b) {
     return b - a;
 }
+```
 
-//数组元素为数字排序（升序）
+#### 1.2降序
+
+```js
+//数组元素为数字排序（降序）
 function sortArrayDown(a,b) {
     return a - b;
 }
+```
 
+#### 1.3 数组成员为对象的排序
+
+```js
 //数组元素为对象排序
 function sortObject(protoname,type) {
     // 如果type是up，是升序，否则为降序
@@ -40,7 +32,11 @@ function sortObject(protoname,type) {
         }
     }
 }
+```
 
+**排序小例子**
+
+```js
 var arr = [12,13,234,121,1212,334,212,520,125];
 var resa = arr.sort(sortArrayUp);
 var resb = arr.sort(sortArrayDown);
