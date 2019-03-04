@@ -144,4 +144,16 @@ function arrayRemoveRepeat(arr,type,name) {
 }
 ```
 
-## 
+### 3.2 例子
+
+```js
+// 对象情况下:
+var arr31 = [{num: 12},{num: 12},{num: 1},{num: 13},{num: 13},{num: 13}];
+var arr32 = arrayRemoveRepeat(arr31,'object','num');
+console.log(arr32); // result is [12, 1, 13];
+
+// 数字情况下：
+var arr22 = [12,12,11,212,1243,2321,11,1,123,261];
+var arr32 = arrayRemoveRepeat(arr22,'number','');
+console.log(arr32); // result is [12, 11, 212, 1243, 2321, 1, 123, 261];
+```
