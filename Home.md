@@ -1,1 +1,1 @@
-Welcome to the gitguanqi.github.io wiki!
+Welcome to the wiki!
